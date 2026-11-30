@@ -291,6 +291,34 @@ export class WebhookDiscountUpdatedPayload extends Schema.Opaque<WebhookDiscount
 ) {}
 
 /**
+ * Sent when a dispute is opened on a payment.
+ *
+ * **Discord & Slack support:** Basic
+ */
+export class WebhookDisputeCreatedPayload extends Schema.Opaque<WebhookDisputeCreatedPayload>()(
+  Schema.Struct({
+    type: Schema.Literal("dispute.created"),
+    timestamp: Schema.DateTimeUtcFromString,
+    api_version: Schema.String,
+    data: Models.Dispute,
+  }),
+) {}
+
+/**
+ * Sent when the status of a dispute changes.
+ *
+ * **Discord & Slack support:** Basic
+ */
+export class WebhookDisputeUpdatedPayload extends Schema.Opaque<WebhookDisputeUpdatedPayload>()(
+  Schema.Struct({
+    type: Schema.Literal("dispute.updated"),
+    timestamp: Schema.DateTimeUtcFromString,
+    api_version: Schema.String,
+    data: Models.Dispute,
+  }),
+) {}
+
+/**
  * Sent when a new member is created.
  *
  * A member represents an individual within a customer (team).
@@ -705,6 +733,8 @@ export const WebhookPayload = openUnion(
     WebhookDiscountCreatedPayload,
     WebhookDiscountDeletedPayload,
     WebhookDiscountUpdatedPayload,
+    WebhookDisputeCreatedPayload,
+    WebhookDisputeUpdatedPayload,
     WebhookMemberCreatedPayload,
     WebhookMemberDeletedPayload,
     WebhookMemberUpdatedPayload,
@@ -750,6 +780,8 @@ export const WebhookPayload = openUnion(
     "discount.created",
     "discount.deleted",
     "discount.updated",
+    "dispute.created",
+    "dispute.updated",
     "member.created",
     "member.deleted",
     "member.updated",
