@@ -137,6 +137,10 @@
       "email": "user@example.com",
       "avatar_url": "string"
     },
+    "BadRequest": {
+      "error": "BadRequest",
+      "detail": "string"
+    },
     "BalanceCreditOrderEvent": {
       "id": "00000000-0000-4000-8000-000000000000",
       "timestamp": "2026-01-01T00:00:00.000000Z",
@@ -690,8 +694,7 @@
       "properties": {
         "guild_id": "string",
         "role_id": "string",
-        "kick_member": true,
-        "guild_token": "string"
+        "kick_member": true
       },
       "visibility_configurable": true
     },
@@ -704,21 +707,20 @@
       "organization_id": "00000000-0000-4000-8000-000000000000",
       "visibility": "draft",
       "properties": {
-        "guild_token": "string",
+        "guild_id": "string",
         "role_id": "string",
         "kick_member": true
       }
     },
     "BenefitDiscordCreateProperties": {
-      "guild_token": "string",
+      "guild_id": "string",
       "role_id": "string",
       "kick_member": true
     },
     "BenefitDiscordProperties": {
       "guild_id": "string",
       "role_id": "string",
-      "kick_member": true,
-      "guild_token": "string"
+      "kick_member": true
     },
     "BenefitDiscordPublic": {
       "id": "00000000-0000-4000-8000-000000000000",
@@ -765,7 +767,7 @@
       "description": "string",
       "type": "discord",
       "properties": {
-        "guild_token": "string",
+        "guild_id": "string",
         "role_id": "string",
         "kick_member": true
       }
@@ -1285,8 +1287,7 @@
         "properties": {
           "guild_id": "string",
           "role_id": "string",
-          "kick_member": true,
-          "guild_token": "string"
+          "kick_member": true
         },
         "visibility_configurable": true
       },
@@ -2711,7 +2712,6 @@
         "key": "string"
       },
       "product_id": "00000000-0000-4000-8000-000000000000",
-      "product_price_id": "00000000-0000-4000-8000-000000000000",
       "amount": 1,
       "seats": 1,
       "units": 1,
@@ -2732,7 +2732,8 @@
       "payment_method_type": "string",
       "discount_code": "string",
       "allow_trial": false,
-      "confirmation_token_id": "string"
+      "confirmation_token_id": "string",
+      "product_price_id": "00000000-0000-4000-8000-000000000000"
     },
     "CheckoutCreate": {
       "trial_interval": "day",
@@ -3131,6 +3132,10 @@
       "units": 1,
       "success_url": "https://example.com",
       "return_url": "https://example.com"
+    },
+    "CheckoutLocked": {
+      "error": "CheckoutLocked",
+      "detail": "string"
     },
     "CheckoutOrganization": {
       "created_at": "2026-01-01T00:00:00.000000Z",
@@ -3798,7 +3803,6 @@
         "key": "string"
       },
       "product_id": "00000000-0000-4000-8000-000000000000",
-      "product_price_id": "00000000-0000-4000-8000-000000000000",
       "amount": 1,
       "seats": 1,
       "units": 1,
@@ -3832,14 +3836,14 @@
       },
       "success_url": "https://example.com",
       "return_url": "https://example.com",
-      "embed_origin": "string"
+      "embed_origin": "string",
+      "product_price_id": "00000000-0000-4000-8000-000000000000"
     },
     "CheckoutUpdatePublic": {
       "custom_field_data": {
         "key": "string"
       },
       "product_id": "00000000-0000-4000-8000-000000000000",
-      "product_price_id": "00000000-0000-4000-8000-000000000000",
       "amount": 1,
       "seats": 1,
       "units": 1,
@@ -3859,7 +3863,8 @@
       "locale": "string",
       "payment_method_type": "string",
       "discount_code": "string",
-      "allow_trial": false
+      "allow_trial": false,
+      "product_price_id": "00000000-0000-4000-8000-000000000000"
     },
     "Context": {},
     "CostMetadataInput": {
@@ -4286,6 +4291,15 @@
         "type": "individual",
         "locale": "string"
       },
+      "member": {
+        "id": "00000000-0000-4000-8000-000000000000",
+        "oauth_accounts": {
+          "key": {
+            "account_id": "string",
+            "account_username": "string"
+          }
+        }
+      },
       "benefit": {
         "id": "00000000-0000-4000-8000-000000000000",
         "created_at": "2026-01-01T00:00:00.000000Z",
@@ -4519,6 +4533,15 @@
         "type": "individual",
         "locale": "string"
       },
+      "member": {
+        "id": "00000000-0000-4000-8000-000000000000",
+        "oauth_accounts": {
+          "key": {
+            "account_id": "string",
+            "account_username": "string"
+          }
+        }
+      },
       "benefit": {
         "id": "00000000-0000-4000-8000-000000000000",
         "created_at": "2026-01-01T00:00:00.000000Z",
@@ -4647,6 +4670,15 @@
     },
     "CustomerBenefitGrantLicenseKeysUpdate": {
       "benefit_type": "license_keys"
+    },
+    "CustomerBenefitGrantMember": {
+      "id": "00000000-0000-4000-8000-000000000000",
+      "oauth_accounts": {
+        "key": {
+          "account_id": "string",
+          "account_username": "string"
+        }
+      }
     },
     "CustomerBenefitGrantMeterCredit": {
       "created_at": "2026-01-01T00:00:00.000000Z",
@@ -5256,22 +5288,8 @@
       "refundable_amount": 9000,
       "refundable_tax_amount": 720
     },
-    "CustomerOrderConfirmPayment": {
-      "confirmation_token_id": "string",
-      "payment_method_id": "00000000-0000-4000-8000-000000000000",
-      "payment_processor": "stripe"
-    },
     "CustomerOrderInvoice": {
       "url": "string"
-    },
-    "CustomerOrderPaymentConfirmation": {
-      "status": "string",
-      "client_secret": "string",
-      "error": "string"
-    },
-    "CustomerOrderPaymentStatus": {
-      "status": "string",
-      "error": "string"
     },
     "CustomerOrderProduct": {
       "id": "00000000-0000-4000-8000-000000000000",
@@ -6640,14 +6658,6 @@
         }
       }
     },
-    "CustomerWallet": {
-      "id": "00000000-0000-4000-8000-000000000000",
-      "created_at": "2026-01-01T00:00:00.000000Z",
-      "modified_at": "2026-01-01T00:00:00.000Z",
-      "customer_id": "992fae2a-2a17-4b7a-8d9e-e287cf90131b",
-      "balance": 5000,
-      "currency": "usd"
-    },
     "DiscountFixedCreate": {
       "metadata": {
         "key": "string"
@@ -6663,11 +6673,11 @@
       "type": "fixed",
       "duration": "once",
       "duration_in_months": 1,
-      "amount": 1,
-      "currency": "aed",
       "amounts": {
         "key": 1
-      }
+      },
+      "amount": 1,
+      "currency": "aed"
     },
     "DiscountFixedOnceForeverDuration": {
       "duration": "once",
@@ -6957,13 +6967,13 @@
       "duration": "once",
       "duration_in_months": 1,
       "type": "fixed",
-      "amount": 1,
-      "currency": "aed",
       "amounts": {
         "key": 1
       },
       "basis_points": 1,
-      "products": ["00000000-0000-4000-8000-000000000000"]
+      "products": ["00000000-0000-4000-8000-000000000000"],
+      "amount": 1,
+      "currency": "aed"
     },
     "Dispute": {
       "created_at": "2026-01-01T00:00:00.000000Z",
@@ -8484,6 +8494,15 @@
             "type": "individual",
             "locale": "string"
           },
+          "member": {
+            "id": "00000000-0000-4000-8000-000000000000",
+            "oauth_accounts": {
+              "key": {
+                "account_id": "string",
+                "account_username": "string"
+              }
+            }
+          },
           "benefit": {
             "id": "00000000-0000-4000-8000-000000000000",
             "created_at": "2026-01-01T00:00:00.000000Z",
@@ -9019,22 +9038,6 @@
             "seats": 1,
             "units": 1
           }
-        }
-      ],
-      "pagination": {
-        "total_count": 1,
-        "max_page": 1
-      }
-    },
-    "ListResourceCustomerWallet": {
-      "items": [
-        {
-          "id": "00000000-0000-4000-8000-000000000000",
-          "created_at": "2026-01-01T00:00:00.000000Z",
-          "modified_at": "2026-01-01T00:00:00.000Z",
-          "customer_id": "992fae2a-2a17-4b7a-8d9e-e287cf90131b",
-          "balance": 5000,
-          "currency": "usd"
         }
       ],
       "pagination": {
@@ -9615,8 +9618,7 @@
             "sso_enabled": true,
             "dispute_auto_accept_enabled": true,
             "compass_enabled": true,
-            "merchant_migration_enabled": true,
-            "frame_ancestors_enforced": true
+            "merchant_migration_enabled": true
           },
           "subscription_settings": {
             "allow_multiple_subscriptions": true,
@@ -9751,6 +9753,7 @@
           "is_archived": true,
           "organization_id": "00000000-0000-4000-8000-000000000000",
           "metadata": {},
+          "is_deletable": true,
           "prices": [
             {
               "created_at": "2026-01-01T00:00:00.000000Z",
@@ -9962,6 +9965,7 @@
             "is_archived": true,
             "organization_id": "00000000-0000-4000-8000-000000000000",
             "metadata": {},
+            "is_deletable": true,
             "prices": [
               {
                 "created_at": "2026-01-01T00:00:00.000000Z",
@@ -10232,10 +10236,6 @@
         "has_next_page": true
       }
     },
-    "ManualRetryLimitExceeded": {
-      "error": "ManualRetryLimitExceeded",
-      "detail": "string"
-    },
     "Member": {
       "id": "00000000-0000-4000-8000-000000000000",
       "created_at": "2026-01-01T00:00:00.000000Z",
@@ -10449,23 +10449,6 @@
       "slug": "string",
       "display_name": "string",
       "type": "scalar"
-    },
-    "MetricDashboardCreate": {
-      "name": "string",
-      "metrics": ["string"],
-      "organization_id": "00000000-0000-4000-8000-000000000000"
-    },
-    "MetricDashboardSchema": {
-      "created_at": "2026-01-01T00:00:00.000000Z",
-      "modified_at": "2026-01-01T00:00:00.000Z",
-      "id": "00000000-0000-4000-8000-000000000000",
-      "name": "string",
-      "metrics": ["string"],
-      "organization_id": "00000000-0000-4000-8000-000000000000"
-    },
-    "MetricDashboardUpdate": {
-      "name": "string",
-      "metrics": ["string"]
     },
     "MetricPeriod": {
       "timestamp": "2026-01-01T00:00:00.000000Z",
@@ -11528,12 +11511,12 @@
         "key": "string"
       },
       "organization_id": "00000000-0000-4000-8000-000000000000",
-      "customer_id": "00000000-0000-4000-8000-000000000000",
-      "product_id": "00000000-0000-4000-8000-000000000000",
       "currency": "string",
       "amount": 1,
       "units": 1,
-      "description": "string"
+      "description": "string",
+      "customer_id": "00000000-0000-4000-8000-000000000000",
+      "product_id": "00000000-0000-4000-8000-000000000000"
     },
     "OrderCustomer": {
       "id": "992fae2a-2a17-4b7a-8d9e-e287cf90131b",
@@ -11586,10 +11569,6 @@
     },
     "OrderNotEligibleForInvoice": {
       "error": "OrderNotEligibleForInvoice",
-      "detail": "string"
-    },
-    "OrderNotEligibleForRetry": {
-      "error": "OrderNotEligibleForRetry",
       "detail": "string"
     },
     "OrderPaidEvent": {
@@ -11922,8 +11901,7 @@
         "sso_enabled": true,
         "dispute_auto_accept_enabled": true,
         "compass_enabled": true,
-        "merchant_migration_enabled": true,
-        "frame_ancestors_enforced": true
+        "merchant_migration_enabled": true
       },
       "subscription_settings": {
         "allow_multiple_subscriptions": true,
@@ -12044,15 +12022,15 @@
         }
       ],
       "details": {
-        "about": "string",
         "product_description": "string",
         "selling_categories": ["string"],
         "pricing_models": ["string"],
+        "switching": true,
+        "switching_from": "paddle",
+        "about": "string",
         "intended_use": "string",
         "customer_acquisition": ["string"],
         "future_annual_revenue": 1,
-        "switching": true,
-        "switching_from": "paddle",
         "previous_annual_revenue": 1
       },
       "country": "AD",
@@ -12132,15 +12110,15 @@
       }
     },
     "OrganizationDetails": {
-      "about": "string",
       "product_description": "string",
       "selling_categories": ["string"],
       "pricing_models": ["string"],
+      "switching": true,
+      "switching_from": "paddle",
+      "about": "string",
       "intended_use": "string",
       "customer_acquisition": ["string"],
       "future_annual_revenue": 1,
-      "switching": true,
-      "switching_from": "paddle",
       "previous_annual_revenue": 1
     },
     "OrganizationDisputeSettings": {
@@ -12164,8 +12142,7 @@
       "sso_enabled": true,
       "dispute_auto_accept_enabled": true,
       "compass_enabled": true,
-      "merchant_migration_enabled": true,
-      "frame_ancestors_enforced": true
+      "merchant_migration_enabled": true
     },
     "OrganizationFeatureSettingsUpdate": {
       "member_model_enabled": true,
@@ -12202,15 +12179,15 @@
         }
       ],
       "details": {
-        "about": "string",
         "product_description": "string",
         "selling_categories": ["string"],
         "pricing_models": ["string"],
+        "switching": true,
+        "switching_from": "paddle",
+        "about": "string",
         "intended_use": "string",
         "customer_acquisition": ["string"],
         "future_annual_revenue": 1,
-        "switching": true,
-        "switching_from": "paddle",
         "previous_annual_revenue": 1
       },
       "country": "AD",
@@ -12274,10 +12251,6 @@
     },
     "PaymentActionRequired": {
       "error": "PaymentActionRequired",
-      "detail": "string"
-    },
-    "PaymentAlreadyInProgress": {
-      "error": "PaymentAlreadyInProgress",
       "detail": "string"
     },
     "PaymentError": {
@@ -12384,6 +12357,7 @@
       "is_archived": true,
       "organization_id": "00000000-0000-4000-8000-000000000000",
       "metadata": {},
+      "is_deletable": true,
       "prices": [
         {
           "created_at": "2026-01-01T00:00:00.000000Z",
@@ -12563,6 +12537,10 @@
       "created_at": "2026-01-01T00:00:00.000000Z",
       "size_readable": "string",
       "public_url": "string"
+    },
+    "ProductNotDeletable": {
+      "error": "ProductNotDeletable",
+      "detail": "string"
     },
     "ProductPriceCustom": {
       "created_at": "2026-01-01T00:00:00.000000Z",
@@ -12805,8 +12783,6 @@
       "trial_interval_count": 1,
       "name": "string",
       "description": "string",
-      "recurring_interval": "day",
-      "recurring_interval_count": 1,
       "is_archived": true,
       "visibility": "draft",
       "prices": [
@@ -12820,7 +12796,9 @@
           "custom_field_id": "00000000-0000-4000-8000-000000000000",
           "required": true
         }
-      ]
+      ],
+      "recurring_interval": "day",
+      "recurring_interval_count": 1
     },
     "PropertyAggregation": {
       "func": "sum",
@@ -12883,6 +12861,10 @@
       "past_due": false,
       "order_id": "57107b74-8400-4d80-a2fc-54c2b4239cb3",
       "payment_id": "42b94870-36b9-4573-96b6-b90b1c99a353"
+    },
+    "RefundPaymentAlreadyRefundedByStripe": {
+      "error": "RefundPaymentAlreadyRefundedByStripe",
+      "detail": "string"
     },
     "RefundedAlready": {
       "error": "RefundedAlready",
@@ -13145,6 +13127,7 @@
         "is_archived": true,
         "organization_id": "00000000-0000-4000-8000-000000000000",
         "metadata": {},
+        "is_deletable": true,
         "prices": [
           {
             "created_at": "2026-01-01T00:00:00.000000Z",
@@ -14781,8 +14764,7 @@
           "properties": {
             "guild_id": "string",
             "role_id": "string",
-            "kick_member": true,
-            "guild_token": "string"
+            "kick_member": true
           },
           "visibility_configurable": true
         },
@@ -14874,8 +14856,7 @@
           "properties": {
             "guild_id": "string",
             "role_id": "string",
-            "kick_member": true,
-            "guild_token": "string"
+            "kick_member": true
           },
           "visibility_configurable": true
         },
@@ -14967,8 +14948,7 @@
           "properties": {
             "guild_id": "string",
             "role_id": "string",
-            "kick_member": true,
-            "guild_token": "string"
+            "kick_member": true
           },
           "visibility_configurable": true
         },
@@ -15060,8 +15040,7 @@
           "properties": {
             "guild_id": "string",
             "role_id": "string",
-            "kick_member": true,
-            "guild_token": "string"
+            "kick_member": true
           },
           "visibility_configurable": true
         },
@@ -16414,6 +16393,104 @@
         ]
       }
     },
+    "WebhookDisputeCreatedPayload": {
+      "type": "dispute.created",
+      "timestamp": "2026-01-01T00:00:00.000000Z",
+      "api_version": "string",
+      "data": {
+        "created_at": "2026-01-01T00:00:00.000000Z",
+        "modified_at": "2026-01-01T00:00:00.000Z",
+        "id": "00000000-0000-4000-8000-000000000000",
+        "status": "needs_response",
+        "resolved": false,
+        "closed": false,
+        "amount": 1000,
+        "tax_amount": 200,
+        "currency": "usd",
+        "reason": "fraudulent",
+        "evidence_due_by": "2026-01-01T00:00:00.000Z",
+        "past_due": false,
+        "order_id": "57107b74-8400-4d80-a2fc-54c2b4239cb3",
+        "payment_id": "42b94870-36b9-4573-96b6-b90b1c99a353",
+        "customer": {
+          "id": "992fae2a-2a17-4b7a-8d9e-e287cf90131b",
+          "created_at": "2026-01-01T00:00:00.000000Z",
+          "modified_at": "2026-01-01T00:00:00.000Z",
+          "metadata": {},
+          "external_id": "usr_1337",
+          "email": "customer@example.com",
+          "email_verified": true,
+          "type": "individual",
+          "name": "John Doe",
+          "billing_name": "John Doe",
+          "billing_address": {
+            "line1": "string",
+            "line2": "string",
+            "postal_code": "string",
+            "city": "string",
+            "state": "string",
+            "country": "US"
+          },
+          "tax_id": [null],
+          "locale": "string",
+          "organization_id": "1dbfc517-0bbf-4301-9ba8-555ca42b9737",
+          "default_payment_method_id": "00000000-0000-4000-8000-000000000000",
+          "deleted_at": "2026-01-01T00:00:00.000Z",
+          "first_user_event_at": "2026-01-01T00:00:00.000Z",
+          "avatar_url": "https://www.gravatar.com/avatar/xxx?d=404"
+        },
+        "case_id": "00000000-0000-4000-8000-000000000000"
+      }
+    },
+    "WebhookDisputeUpdatedPayload": {
+      "type": "dispute.updated",
+      "timestamp": "2026-01-01T00:00:00.000000Z",
+      "api_version": "string",
+      "data": {
+        "created_at": "2026-01-01T00:00:00.000000Z",
+        "modified_at": "2026-01-01T00:00:00.000Z",
+        "id": "00000000-0000-4000-8000-000000000000",
+        "status": "needs_response",
+        "resolved": false,
+        "closed": false,
+        "amount": 1000,
+        "tax_amount": 200,
+        "currency": "usd",
+        "reason": "fraudulent",
+        "evidence_due_by": "2026-01-01T00:00:00.000Z",
+        "past_due": false,
+        "order_id": "57107b74-8400-4d80-a2fc-54c2b4239cb3",
+        "payment_id": "42b94870-36b9-4573-96b6-b90b1c99a353",
+        "customer": {
+          "id": "992fae2a-2a17-4b7a-8d9e-e287cf90131b",
+          "created_at": "2026-01-01T00:00:00.000000Z",
+          "modified_at": "2026-01-01T00:00:00.000Z",
+          "metadata": {},
+          "external_id": "usr_1337",
+          "email": "customer@example.com",
+          "email_verified": true,
+          "type": "individual",
+          "name": "John Doe",
+          "billing_name": "John Doe",
+          "billing_address": {
+            "line1": "string",
+            "line2": "string",
+            "postal_code": "string",
+            "city": "string",
+            "state": "string",
+            "country": "US"
+          },
+          "tax_id": [null],
+          "locale": "string",
+          "organization_id": "1dbfc517-0bbf-4301-9ba8-555ca42b9737",
+          "default_payment_method_id": "00000000-0000-4000-8000-000000000000",
+          "deleted_at": "2026-01-01T00:00:00.000Z",
+          "first_user_event_at": "2026-01-01T00:00:00.000Z",
+          "avatar_url": "https://www.gravatar.com/avatar/xxx?d=404"
+        },
+        "case_id": "00000000-0000-4000-8000-000000000000"
+      }
+    },
     "WebhookMemberCreatedPayload": {
       "type": "member.created",
       "timestamp": "2026-01-01T00:00:00.000000Z",
@@ -17165,8 +17242,7 @@
           "sso_enabled": true,
           "dispute_auto_accept_enabled": true,
           "compass_enabled": true,
-          "merchant_migration_enabled": true,
-          "frame_ancestors_enforced": true
+          "merchant_migration_enabled": true
         },
         "subscription_settings": {
           "allow_multiple_subscriptions": true,
@@ -17243,6 +17319,7 @@
         "is_archived": true,
         "organization_id": "00000000-0000-4000-8000-000000000000",
         "metadata": {},
+        "is_deletable": true,
         "prices": [
           {
             "created_at": "2026-01-01T00:00:00.000000Z",
@@ -17348,6 +17425,7 @@
         "is_archived": true,
         "organization_id": "00000000-0000-4000-8000-000000000000",
         "metadata": {},
+        "is_deletable": true,
         "prices": [
           {
             "created_at": "2026-01-01T00:00:00.000000Z",
@@ -17590,6 +17668,7 @@
           "is_archived": true,
           "organization_id": "00000000-0000-4000-8000-000000000000",
           "metadata": {},
+          "is_deletable": true,
           "prices": [
             {
               "created_at": "2026-01-01T00:00:00.000000Z",
@@ -17842,6 +17921,7 @@
           "is_archived": true,
           "organization_id": "00000000-0000-4000-8000-000000000000",
           "metadata": {},
+          "is_deletable": true,
           "prices": [
             {
               "created_at": "2026-01-01T00:00:00.000000Z",
@@ -18094,6 +18174,7 @@
           "is_archived": true,
           "organization_id": "00000000-0000-4000-8000-000000000000",
           "metadata": {},
+          "is_deletable": true,
           "prices": [
             {
               "created_at": "2026-01-01T00:00:00.000000Z",
@@ -18346,6 +18427,7 @@
           "is_archived": true,
           "organization_id": "00000000-0000-4000-8000-000000000000",
           "metadata": {},
+          "is_deletable": true,
           "prices": [
             {
               "created_at": "2026-01-01T00:00:00.000000Z",
@@ -18598,6 +18680,7 @@
           "is_archived": true,
           "organization_id": "00000000-0000-4000-8000-000000000000",
           "metadata": {},
+          "is_deletable": true,
           "prices": [
             {
               "created_at": "2026-01-01T00:00:00.000000Z",
@@ -18852,6 +18935,7 @@
           "is_archived": true,
           "organization_id": "00000000-0000-4000-8000-000000000000",
           "metadata": {},
+          "is_deletable": true,
           "prices": [
             {
               "created_at": "2026-01-01T00:00:00.000000Z",
@@ -19104,6 +19188,7 @@
           "is_archived": true,
           "organization_id": "00000000-0000-4000-8000-000000000000",
           "metadata": {},
+          "is_deletable": true,
           "prices": [
             {
               "created_at": "2026-01-01T00:00:00.000000Z",
@@ -19356,6 +19441,7 @@
           "is_archived": true,
           "organization_id": "00000000-0000-4000-8000-000000000000",
           "metadata": {},
+          "is_deletable": true,
           "prices": [
             {
               "created_at": "2026-01-01T00:00:00.000000Z",
@@ -19608,6 +19694,7 @@
           "is_archived": true,
           "organization_id": "00000000-0000-4000-8000-000000000000",
           "metadata": {},
+          "is_deletable": true,
           "prices": [
             {
               "created_at": "2026-01-01T00:00:00.000000Z",
@@ -19860,6 +19947,7 @@
           "is_archived": true,
           "organization_id": "00000000-0000-4000-8000-000000000000",
           "metadata": {},
+          "is_deletable": true,
           "prices": [
             {
               "created_at": "2026-01-01T00:00:00.000000Z",
@@ -20112,6 +20200,7 @@
           "is_archived": true,
           "organization_id": "00000000-0000-4000-8000-000000000000",
           "metadata": {},
+          "is_deletable": true,
           "prices": [
             {
               "created_at": "2026-01-01T00:00:00.000000Z",

@@ -72,6 +72,12 @@ export const create = (
     success: Models.Refund,
     errors: {
       403: [[Models.RefundedAlready, Errors.RefundsCreateRefundedAlreadyError]],
+      409: [
+        [
+          Models.RefundPaymentAlreadyRefundedByStripe,
+          Errors.RefundsCreateRefundPaymentAlreadyRefundedByStripeError,
+        ],
+      ],
       422: [[Models.HTTPValidationError, Errors.RefundsCreateHTTPValidationError]],
     },
   });
